@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F7F4EB;
+    color: #1E232A;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
+  .dark body {
+    background-color: #0E1E36;
+    color: #EAF2FF;
+  }
+}
+
+/* Full-bleed warm ivory engineering graph paper (Light) & Blueprint grid (Dark) */
+.notebook-paper {
+  background-color: #F7F4EB;
+  background-image:
+    linear-gradient(to right, rgba(24, 59, 107, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 59, 107, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(24, 59, 107, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 59, 107, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+.dark .notebook-paper {
+  background-color: #0E1E36;
+  background-image:
+    linear-gradient(to right, rgba(124, 196, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 196, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(124, 196, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 196, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* Subtle organic paper fiber grain */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.048'/%3E%3C/svg%3E");
+}
+
+/* Hand-inked card border balancing digital structure with analog warmth */
+.ink-card {
+  border: 1.5px solid #1E232A;
+  border-radius: 3px 14px 4px 12px / 12px 4px 14px 3px;
+  box-shadow: 3px 3px 0px 0px rgba(30, 35, 42, 0.88);
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.ink-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px rgba(24, 59, 107, 0.92);
+}
+
+.dark .ink-card {
+  border: 1.5px solid rgba(124, 196, 255, 0.65);
+  box-shadow: 3px 3px 0px 0px rgba(124, 196, 255, 0.25);
+}
+
+.dark .ink-card:hover {
+  box-shadow: 5px 5px 0px 0px rgba(124, 196, 255, 0.45);
+}
+
+/* Dashed open-canvas area with subtle sketched hatching feel */
+.notebook-pad {
+  border: 2px dashed rgba(30, 35, 42, 0.36);
+  border-radius: 6px 16px 8px 14px / 14px 6px 16px 8px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(24, 59, 107, 0.032) 0px,
+    rgba(24, 59, 107, 0.032) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+.dark .notebook-pad {
+  border: 2px dashed rgba(124, 196, 255, 0.45);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(124, 196, 255, 0.055) 0px,
+    rgba(124, 196, 255, 0.055) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+/* Hand-drawn highlighter marker stroke behind words */
+.marker-highlight {
+  background-image: linear-gradient(
+    104deg,
+    rgba(253, 224, 71, 0) 0.9%,
+    rgba(253, 224, 71, 0.65) 2.4%,
+    rgba(253, 224, 71, 0.45) 5.8%,
+    rgba(253, 224, 71, 0.55) 93%,
+    rgba(253, 224, 71, 0.72) 96%,
+    rgba(253, 224, 71, 0) 98%
+  );
+  padding: 0 0.22em;
+  border-radius: 4px;
+}
+
+.dark .marker-highlight {
+  background-image: linear-gradient(
+    104deg,
+    rgba(124, 196, 255, 0) 0.9%,
+    rgba(124, 196, 255, 0.25) 2.4%,
+    rgba(124, 196, 255, 0.18) 5.8%,
+    rgba(124, 196, 255, 0.24) 93%,
+    rgba(124, 196, 255, 0.3) 96%,
+    rgba(124, 196, 255, 0) 98%
+  );
+}
+
+/* Distinct torn-edge translucent kraft masking tape */
+.masking-tape {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(175, 146, 94, 0.08) 0px,
+      rgba(175, 146, 94, 0.08) 3px,
+      transparent 3px,
+      transparent 7px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(232, 211, 158, 0.92) 0%,
+      rgba(220, 196, 138, 0.88) 50%,
+      rgba(235, 215, 165, 0.94) 100%
+    );
+  border-top: 1px solid rgba(145, 118, 66, 0.35);
+  border-bottom: 1px solid rgba(125, 98, 52, 0.42);
+  clip-path: polygon(
+    0% 6%, 4% 0%, 8% 8%, 92% 4%, 97% 0%, 100% 10%,
+    97% 32%, 100% 56%, 96% 80%, 100% 96%,
+    93% 100%, 7% 97%, 2% 100%, 0% 82%, 3% 56%, 0% 30%
+  );
+  filter: drop-shadow(0 2px 3px rgba(30, 35, 42, 0.22));
+}
+
+.dark .masking-tape {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 3px,
+      transparent 3px,
+      transparent 7px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(204, 228, 255, 0.45) 0%,
+      rgba(172, 210, 252, 0.38) 55%,
+      rgba(208, 232, 255, 0.48) 100%
+    );
+  border-top: 1px solid rgba(234, 242, 255, 0.35);
+  border-bottom: 1px solid rgba(234, 242, 255, 0.3);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* Static yellow Post-it */
+.postit-paper {
+  background: linear-gradient(150deg, #FEF296 0%, #FBE265 88%, #F3D54A 100%);
+  border: 1px solid rgba(30, 35, 42, 0.2);
+  box-shadow:
+    2px 6px 12px -2px rgba(45, 36, 22, 0.2),
+    inset 0 -10px 18px -12px rgba(155, 125, 20, 0.22);
+}
+
+.dark .postit-paper {
+  background: linear-gradient(150deg, #FCE786 0%, #F4CE4E 90%, #E7BC3A 100%);
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  box-shadow: 3px 8px 18px -2px rgba(0, 0, 0, 0.48);
+}
+
+/* Rubber stamp look */
+.rubber-stamp {
+  border: 1.75px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 8px;
+  transform: rotate(-2.5deg);
+  opacity: 0.82;
+}
+
+/* Google 4-color corner/edge glow on hover for Gmail pill (Light + Blueprint Dark) */
+.google-glow-wrap {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+
+.google-glow-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  border-radius: 8px 16px 8px 14px;
+  background: conic-gradient(
+    from 25deg,
+    #4285F4 0deg 90deg,
+    #EA4335 90deg 180deg,
+    #FBBC05 180deg 270deg,
+    #34A853 270deg 360deg
+  );
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  pointer-events: none;
+}
+
+.google-glow-wrap:hover::before,
+.google-glow-wrap:focus-within::before {
+  opacity: 0.78;
+}
+
+.dark .google-glow-wrap:hover::before,
+.dark .google-glow-wrap:focus-within::before {
+  opacity: 0.95;
+}
+
+/* Stick-figure reliable SVG animations (shoulder pivot + occasional hop + comic jitter lines) */
+@keyframes stickHop {
+  0%, 54%, 76%, 100% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-11px);
+  }
+  65% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes stickShadow {
+  0%, 54%, 76%, 100% {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+  60% {
+    transform: scaleX(0.62);
+    opacity: 0.28;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scaleX(0.75);
+    opacity: 0.36;
+  }
+}
+
+@keyframes stickArmWave {
+  0%, 38%, 55%, 76%, 100% {
+    transform: rotate(0deg);
+  }
+  7% {
+    transform: rotate(-20deg);
+  }
+  14% {
+    transform: rotate(9deg);
+  }
+  21% {
+    transform: rotate(-18deg);
+  }
+  28% {
+    transform: rotate(7deg);
+  }
+  60% {
+    transform: rotate(-16deg);
+  }
+  70% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes doodleJitter {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.85;
+  }
+  33% {
+    transform: translate(0.8px, -0.8px) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(-0.7px, 0.6px) rotate(-2deg);
+    opacity: 0.65;
+  }
+}
+
+.stick-hop-anim {
+  animation: stickHop 6.8s ease-in-out infinite;
+}
+
+.stick-shadow-anim {
+  transform-box: view-box;
+  transform-origin: 34px 116px;
+  animation: stickShadow 6.8s ease-in-out infinite;
+}
+
+.stick-wave-anim {
+  transform-box: view-box;
+  transform-origin: 34px 73px;
+  animation: stickArmWave 6.8s ease-in-out infinite;
+}
+
+.doodle-jitter-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: doodleJitter 0.45s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-card,
+  .google-glow-wrap::before {
+    transition: none;
+  }
+  .ink-card:hover {
+    transform: none;
+  }
+  .stick-hop-anim,
+  .stick-shadow-anim,
+  .stick-wave-anim,
+  .doodle-jitter-anim {
+    animation: none;
+  }
+}
