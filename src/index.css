@@ -195,17 +195,17 @@
 .google-glow-wrap::before {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: -5px;
   z-index: 0;
   border-radius: 8px 16px 8px 14px;
   background: conic-gradient(
-    from 25deg,
-    #4285F4 0deg 90deg,
-    #EA4335 90deg 180deg,
-    #FBBC05 180deg 270deg,
-    #34A853 270deg 360deg
+    from 35deg,
+    #4285F4 0deg 65deg,
+    #EA4335 65deg 180deg,
+    #FBBC05 180deg 245deg,
+    #34A853 245deg 360deg
   );
-  filter: blur(8px);
+  filter: blur(9px);
   opacity: 0;
   transition: opacity 220ms ease-out;
   pointer-events: none;

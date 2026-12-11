@@ -18,7 +18,6 @@ export interface FocusItem {
   title: string;
   summary: string;
   highlights: string[];
-  featured?: boolean;
 }
 
 export interface PortfolioCopy {
@@ -48,6 +47,7 @@ export interface PortfolioCopy {
     quote: string;
     footnote: string;
   };
+  doodleLabel: string;
   focusSection: {
     headingPrefix: string;
     crossedWord: string;
@@ -83,23 +83,24 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
     modePaper: 'Açık / Defter',
     modeBlueprint: 'Koyu / Şema',
     stamp: 'GÜNCEL · 2026',
-    pageTag: 'ODTÜ Kıbrıs · Bilgisayar Mühendisliği (Hazırlık)',
+    pageTag: 'ODTÜ KKK · Bilgisayar Mühendisliği (Hazırlık)',
     hero: {
       greetingPrefix: 'Merhaba, ben ',
       highlightedName: 'Enes Eymen Tuna',
       greetingSuffix: '.',
-      desc: "ODTÜ Kuzey Kıbrıs Kampüsü'nde Bilgisayar Mühendisliği hazırlık öğrencisiyim. Yapay zekâ ve vibe coding ile fikirleri hızlıca çalışan prototiplere dönüştürmeyi seviyorum; bir yandan aktif olarak Python öğreniyor, yazılım ve robotiğin Ar-Ge kesişimlerini keşfediyorum.",
+      desc: "ODTÜ KKK'da Bilgisayar Mühendisliği hazırlık okuyorum. Yapay zekâ araçlarını kurcalamayı, vibe coding ile aklımdaki fikirleri denemeyi seviyorum; bir yandan Python öğreniyor, bir yandan da robotik tarafına merak sarıyorum.",
       ctaPrimary: 'Odak Alanlarım',
       ctaSecondary: 'İletişime Geç',
     },
     photo: {
-      caption: 'ben, Enes Eymen',
-      placeholderHint: 'fotoğraf buraya\nzımbalanacak',
+      caption: 'Ben',
+      placeholderHint: 'fotoğraf buraya\niğnelenecek',
     },
     postit: {
       quote: '“Çalışıyorsa dokunma.”',
       footnote: '— tecrübeyle sabit :)',
     },
+    doodleLabel: 'AI + Robotik',
     focusSection: {
       headingPrefix: 'Nelerle ',
       crossedWord: 'uğraşıyorum?',
@@ -107,37 +108,35 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
       sub: 'Ana Odak & Merak Alanları',
       items: [
         {
-          id: 'ai-vibe',
-          title: 'AI & Vibe Coding',
+          id: 'ai',
+          title: 'Yapay Zekâ (AI)',
           summary:
-            'Yapay zekâ araçlarını ve modern kodlama asistanlarını doğru yönlendirerek sıfırdan fikirleri çalışan arayüzlere ve araçlara dönüştürüyorum.',
-          highlights: ['Hızlı prototipleme', 'Prompt & akış kurgulama', 'Fikirden ürüne'],
-          featured: true,
+            'Yapay zekâyı sadece tarayıcıdan hazır kullanmak yerine, yerel dil modellerini (LLM) kendi bilgisayarımda çalıştırıp kurcalamayı seviyorum. Ollama gibi araçlarla farklı modelleri indirip denemek, dışarıya bağlı kalmadan kendi makinemde neler yapabildiklerini görmek çok keyifli oluyor. Tabii bu alan çok hızlı ilerliyor, neredeyse her hafta yeni bir model çıkıyor ve hepsine yetişmek pek kolay değil. Yine de fırsat buldukça yenilerini test ederek bu işlerin nereye gittiğini yakından takip etmeye çalışıyorum.',
+          highlights: ['Açık Kaynak Modeller', 'MCP, Tools & Skills', 'AI Ajanları'],
         },
         {
-          id: 'software',
-          title: 'Yazılım & Python',
+          id: 'software-vibe',
+          title: 'Yazılım & Vibe Coding',
           summary:
-            'Aktif olarak Python öğreniyor; kodun arka planda nasıl çalıştığını anlamaya, temiz mantık kurmaya ve sade web arayüzleri oluşturmaya odaklanıyorum.',
-          highlights: ['Python temelleri', 'Problem çözme', 'Web arayüzleri'],
+            "Vibe coding'i çok seviyorum, gelecek yıllarda nasıl gelişeceğini görmek için can atıyorum. Benim için film izlemek ya da müzik dinlemek gibi keyifli bir hobiye dönüştü. Sadece kod hata verdiğinde arka planı bilmeden çözmeye uğraşmak geceleri uzatabiliyor; kodlama mantığını ve temelini bilirsem bu dertten kurtulacağımı bildiğim için Python'a başladım.",
+          highlights: ['Python', 'Vibe Coding', 'Algoritma Temelleri'],
         },
         {
           id: 'robotics',
-          title: 'Robotik & Ar-Ge',
+          title: 'Robotik & Donanım',
           summary:
-            'Yazılım ile donanımın kesiştiği üretim ve Ar-Ge alanları beni çok çekiyor. Sensörler, temel devre mantığı ve yapay zekânın fiziksel dünyadaki karşılığını merak ediyorum.',
-          highlights: ['Donanım–yazılım köprüsü', 'Sensör mantığı', 'Ar-Ge merakı'],
+            'Yazdığım kodun sadece ekranda kalmayıp gerçek dünyadaki bir şeye can vermesi çok hoşuma gidiyor. Başta masada öylece duran bir parçanın kodla birlikte hareket edip tepki vermesi benim için çok ayrı bir his. Gerçi işin içine devreler ve sensörler girince sadece yazılım bilmek yetmiyor, donanım tarafının mantığını da çözmek gerekiyor. Bu yüzden ikisini bir araya getiren sistemleri kurcalayıp bu alanı zamanla daha iyi öğrenmek istiyorum.',
+          highlights: ['Donanım & Yazılım', 'Sensörler', 'Devreler'],
         },
       ],
     },
     openCanvasSection: {
-      title: 'Zamanla burayı doldurmayı hedefliyorum.',
-      subtitle:
-        'Yeni projeler, denemeler ve mühendislik notları ortaya çıktıkça bu alan yavaş yavaş dolacak.',
+      title: 'Burası şimdilik biraz boş ama zamanla dolacak.',
+      subtitle: 'Yeni projeler, küçük denemeler ve aldığım notlar biriktikçe buraya ekleyeceğim.',
     },
     contactSection: {
-      heading: 'Tanışalım & Birlikte Üretelim',
-      desc: 'Yeni insanlarla tanışmaya, fikir alışverişine ve birbirimize katkı sunabileceğimiz her türlü sohbete açığım. LinkedIn üzerinden bağlantı kurabilir ya da e-posta ile ulaşabilirsiniz.',
+      heading: 'Tanışalım',
+      desc: "Yeni insanlarla tanışmak, farklı fikirler duymak ve projeler üzerine konuşmak her zaman hoşuma gider. Bana LinkedIn'den ya da e-posta üzerinden ulaşabilirsiniz.",
       copiedText: 'Kopyalandı!',
       copyBtn: 'E-postayı kopyala',
       doodleGreeting: 'selam!',
@@ -156,62 +155,61 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
     },
     modePaper: 'Light / Notebook',
     modeBlueprint: 'Dark / Blueprint',
-    stamp: 'ACTIVE · 2026',
+    stamp: 'NOW · 2026',
     pageTag: 'METU NCC · Computer Engineering (Prep Year)',
     hero: {
       greetingPrefix: "Hi, I'm ",
       highlightedName: 'Enes Eymen Tuna',
       greetingSuffix: '.',
-      desc: "I'm a Computer Engineering prep-year student at METU Northern Cyprus Campus. I enjoy turning ideas into working prototypes fast with AI and vibe coding, while actively learning Python and exploring the R&D intersection of software and robotics.",
+      desc: 'Computer Engineering prep student at METU NCC. I enjoy exploring AI tools and trying out ideas through vibe coding, while learning Python and getting more curious about robotics every day.',
       ctaPrimary: 'My Focus Areas',
       ctaSecondary: 'Get in Touch',
     },
     photo: {
-      caption: 'me, Enes Eymen',
-      placeholderHint: 'photo gets\nstapled here',
+      caption: 'Me',
+      placeholderHint: 'photo gets\npinned here',
     },
     postit: {
       quote: '“If it works, don’t touch it.”',
       footnote: '— proven by experience :)',
     },
+    doodleLabel: 'AI + Robotics',
     focusSection: {
       headingPrefix: 'What I ',
       crossedWord: 'tinker with',
       replacementWord: 'focus on',
-      sub: 'Core Strengths & Curiosities',
+      sub: 'Focus & Curiosities',
       items: [
         {
-          id: 'ai-vibe',
-          title: 'AI & Vibe Coding',
+          id: 'ai',
+          title: 'Artificial Intelligence (AI)',
           summary:
-            'Guiding AI tools and coding assistants effectively to turn rough ideas into working interfaces and prototypes in record time.',
-          highlights: ['Rapid prototyping', 'Prompt & flow design', 'Idea to app'],
-          featured: true,
+            "Instead of just using AI in the browser, I love running local LLMs on my own computer and seeing what they can do. Downloading different models with tools like Ollama and testing them offline is genuinely fun. Sure, this space moves fast and a new model drops almost every week, so keeping up isn't easy. Still, I try to test new ones whenever I can and follow where it's all heading.",
+          highlights: ['Open-Source Models', 'MCP, Tools & Skills', 'AI Agents'],
         },
         {
-          id: 'software',
-          title: 'Software & Python',
+          id: 'software-vibe',
+          title: 'Software & Vibe Coding',
           summary:
-            'Actively learning Python while digging into how code works under the hood — building clean problem-solving habits and calm web interfaces.',
-          highlights: ['Python fundamentals', 'Problem solving', 'Web interfaces'],
+            "I love vibe coding and can't wait to see how it evolves in the coming years. For me, it has turned into a fun hobby, just like watching a movie or listening to music. That said, debugging without knowing what's happening under the hood can lead to some late nights. I started learning Python to build solid coding fundamentals and save myself from that headache.",
+          highlights: ['Python', 'Vibe Coding', 'Algorithm Basics'],
         },
         {
           id: 'robotics',
           title: 'Robotics & Hardware',
           summary:
-            'Drawn to R&D fields where software meets physical hardware. Curious about sensors, basic electronics, and AI in the physical world.',
-          highlights: ['Hardware–software bridge', 'Sensor logic', 'R&D mindset'],
+            "I love the idea of my code stepping off the screen and bringing something in the real world to life. Watching a piece that was just sitting on a desk start moving and reacting to code is a really cool feeling. Once circuits and sensors enter the picture, software alone isn't enough, and you need to understand the hardware side too. That's why I want to experiment with systems that bring both together and learn this field well over time.",
+          highlights: ['Hardware & Software', 'Sensors', 'Circuits'],
         },
       ],
     },
     openCanvasSection: {
-      title: 'I aim to fill this space over time.',
-      subtitle:
-        'As new projects, experiments, and engineering notes take shape, this open area will gradually fill up.',
+      title: "A bit empty for now, but it'll fill up over time.",
+      subtitle: "As I work on new projects, small experiments, and notes, I'll add them here.",
     },
     contactSection: {
-      heading: 'Say Hello & Connect',
-      desc: 'Always glad to meet new people, swap ideas, or find ways we can help each other learn and build. Feel free to connect on LinkedIn or reach out via email.',
+      heading: "Let's Chat",
+      desc: 'I always enjoy meeting new people, hearing different ideas, and talking about projects. You can reach me on LinkedIn or via email.',
       copiedText: 'Copied!',
       copyBtn: 'Copy email address',
       doodleGreeting: 'hi!',

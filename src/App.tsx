@@ -103,7 +103,7 @@ export default function App() {
   };
 
   const getFocusIcon = (id: string) => {
-    if (id === 'ai-vibe') return <Sparkles className="h-5 w-5" />;
+    if (id === 'ai') return <Sparkles className="h-5 w-5" />;
     if (id === 'robotics') return <Bot className="h-5 w-5" />;
     return <Code2 className="h-5 w-5" />;
   };
@@ -336,7 +336,7 @@ export default function App() {
 
             {/* Subtle hand-drawn robot margin doodle */}
             <div className="flex items-center gap-2 self-center pr-2 text-paper-muted/75 dark:text-blueprint-muted/85 lg:self-end">
-              <span className="font-hand text-lg">AI + Robotik</span>
+              <span className="font-hand text-lg">{t.doodleLabel}</span>
               <svg
                 width="30"
                 height="30"
@@ -387,7 +387,10 @@ export default function App() {
                   {t.focusSection.replacementWord}
                 </span>
                 {/* Full-ink word crossed out through its vertical center with clean horizontal pencil strokes */}
-                <span className="relative inline-block text-paper-ink dark:text-blueprint-ink">
+                <span
+                  aria-hidden="true"
+                  className="relative inline-block text-paper-ink dark:text-blueprint-ink"
+                >
                   {t.focusSection.crossedWord}
                   <motion.svg
                     viewBox="0 0 240 24"
@@ -431,14 +434,6 @@ export default function App() {
                 key={item.id}
                 className="ink-card relative flex flex-col justify-between gap-5 bg-paper-card p-6 dark:bg-blueprint-card"
               >
-                {/* Second strategic masking tape on top corner of primary featured card */}
-                {item.featured && (
-                  <span
-                    className="masking-tape pointer-events-none absolute -top-3 right-6 h-5 w-16 rotate-3"
-                    aria-hidden="true"
-                  />
-                )}
-
                 <div className="flex flex-col gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-paper-ink/20 bg-paper-soft text-paper-accent dark:border-blueprint-accent/40 dark:bg-blueprint-soft dark:text-blueprint-accent">
                     {getFocusIcon(item.id)}
@@ -465,7 +460,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 2: DASHED MEDIUM OPEN-CANVAS AREA (To be filled over time) */}
+        {/* SECTION 2: DASHED MEDIUM OPEN-CANVAS AREA */}
         <section
           id="upcoming"
           className="notebook-pad flex min-h-[190px] scroll-mt-24 flex-col items-center justify-center gap-3 bg-paper-soft/35 px-6 py-10 text-center dark:bg-blueprint-card/45 sm:min-h-[210px] sm:px-10"
