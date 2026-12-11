@@ -27,9 +27,29 @@ import { PaperclipPhoto } from './components/PaperclipPhoto';
 import { PostItNote } from './components/PostItNote';
 import { StickFigureDoodle } from './components/StickFigureDoodle';
 
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'paper';
+  try {
+    const saved = window.localStorage.getItem('enes-theme');
+    if (saved === 'paper' || saved === 'blueprint') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'blueprint' : 'paper';
+}
+
 export default function App() {
   const [lang, setLang] = useState<Lang>('tr');
-  const [theme, setTheme] = useState<Theme>('paper');
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [hasManualTheme, setHasManualTheme] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const saved = window.localStorage.getItem('enes-theme');
+      return saved === 'paper' || saved === 'blueprint';
+    } catch {
+      return false;
+    }
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -41,6 +61,27 @@ export default function App() {
     root.lang = lang;
     root.classList.toggle('dark', theme === 'blueprint');
   }, [lang, theme]);
+
+  useEffect(() => {
+    if (hasManualTheme) return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e: MediaQueryListEvent) => {
+      setTheme(e.matches ? 'blueprint' : 'paper');
+    };
+    media.addEventListener('change', handleChange);
+    return () => media.removeEventListener('change', handleChange);
+  }, [hasManualTheme]);
+
+  const handleToggleTheme = () => {
+    const next: Theme = theme === 'paper' ? 'blueprint' : 'paper';
+    setTheme(next);
+    setHasManualTheme(true);
+    try {
+      window.localStorage.setItem('enes-theme', next);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,14 +133,14 @@ export default function App() {
 
       {/* Sticky Notebook Header */}
       <header className="sticky top-0 z-40 border-b border-paper-line/85 bg-paper-bg/92 backdrop-blur-sm dark:border-blueprint-line/85 dark:bg-blueprint-bg/92">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-8">
           {/* Brand */}
           <a
             href="#top"
-            className="inline-flex items-center gap-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent dark:focus-visible:ring-blueprint-accent"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent sm:gap-2 dark:focus-visible:ring-blueprint-accent"
           >
-            <Feather className="h-5 w-5 text-paper-accent dark:text-blueprint-accent" />
-            <span className="font-hand text-3xl font-bold tracking-tight">{t.brand}</span>
+            <Feather className="h-4 w-4 text-paper-accent sm:h-5 sm:w-5 dark:text-blueprint-accent" />
+            <span className="font-hand text-2xl font-bold tracking-tight sm:text-3xl">{t.brand}</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -125,21 +166,21 @@ export default function App() {
           </nav>
 
           {/* Right Controls: Theme + Language + Mobile Menu */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <div className="flex items-center gap-2 sm:gap-3.5">
             <button
               type="button"
-              onClick={() => setTheme((prev) => (prev === 'paper' ? 'blueprint' : 'paper'))}
-              className="inline-flex items-center gap-1.5 rounded-full border border-paper-ink/40 bg-paper-card px-3 py-1 font-mono text-xs font-medium text-paper-ink transition hover:-translate-y-0.5 dark:border-blueprint-accent/60 dark:bg-blueprint-card dark:text-blueprint-accent"
+              onClick={handleToggleTheme}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-paper-ink/40 bg-paper-card px-2.5 py-1 font-mono text-[11px] font-medium text-paper-ink transition hover:-translate-y-0.5 sm:px-3 sm:text-xs dark:border-blueprint-accent/60 dark:bg-blueprint-card dark:text-blueprint-accent"
               aria-label="Toggle notebook or blueprint mode"
             >
               {theme === 'paper' ? (
                 <>
-                  <Compass className="h-3.5 w-3.5 text-paper-accent" />
+                  <Compass className="h-3.5 w-3.5 shrink-0 text-paper-accent" />
                   <span>{t.modeBlueprint}</span>
                 </>
               ) : (
                 <>
-                  <Sun className="h-3.5 w-3.5 text-blueprint-amber" />
+                  <Sun className="h-3.5 w-3.5 shrink-0 text-blueprint-amber" />
                   <span>{t.modePaper}</span>
                 </>
               )}
@@ -231,21 +272,17 @@ export default function App() {
         <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Column */}
           <div className="flex flex-col items-start gap-5 lg:col-span-7">
-            <p className="font-hand text-3xl font-bold text-paper-accent dark:text-blueprint-accent">
-              {t.hero.subtitle}
-            </p>
-
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="font-hand text-5xl font-bold leading-[1.06] tracking-tight sm:text-6xl"
+              className="font-hand text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl"
             >
-              {t.hero.prefix}
+              {t.hero.greetingPrefix}
               <span className="marker-highlight relative inline-block text-paper-blueink dark:text-blueprint-ink">
-                {t.hero.highlight}
+                {t.hero.highlightedName}
                 <motion.svg
-                  viewBox="0 0 180 16"
+                  viewBox="0 0 260 16"
                   fill="none"
                   className="absolute -bottom-1.5 left-0 h-3.5 w-full origin-left text-paper-rust dark:text-blueprint-amber"
                   preserveAspectRatio="none"
@@ -255,21 +292,21 @@ export default function App() {
                   transition={{ duration: 0.55, delay: 0.18, ease: 'easeOut' }}
                 >
                   <path
-                    d="M3 11C45 4 115 13 177 5"
+                    d="M3 11C65 4 165 13 257 5"
                     stroke="currentColor"
                     strokeWidth="3"
                     strokeLinecap="round"
                   />
                 </motion.svg>
               </span>
-              {t.hero.suffix}
+              {t.hero.greetingSuffix}
             </motion.h1>
 
             <p className="max-w-xl text-base leading-relaxed text-paper-muted dark:text-blueprint-muted sm:text-[17px]">
               {t.hero.desc}
             </p>
 
-            {/* CTA Buttons + Margin Annotation */}
+            {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#focus"
@@ -285,24 +322,6 @@ export default function App() {
               >
                 {t.hero.ctaSecondary}
               </a>
-
-              <div className="hidden items-center gap-2 text-paper-rust sm:inline-flex dark:text-blueprint-amber">
-                <svg
-                  width="26"
-                  height="18"
-                  viewBox="0 0 36 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M34 12C22 12 16 6 4 12" />
-                  <path d="M9 7l-6 5 6 4" />
-                </svg>
-                <span className="font-hand text-xl font-semibold">{t.hero.marginNote}</span>
-              </div>
             </div>
           </div>
 
@@ -421,14 +440,9 @@ export default function App() {
                 )}
 
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-paper-ink/20 bg-paper-soft text-paper-accent dark:border-blueprint-accent/40 dark:bg-blueprint-soft dark:text-blueprint-accent">
-                      {getFocusIcon(item.id)}
-                    </span>
-                    <span className="font-mono text-[11px] font-medium text-paper-rust dark:text-blueprint-amber">
-                      {item.badge}
-                    </span>
-                  </div>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-paper-ink/20 bg-paper-soft text-paper-accent dark:border-blueprint-accent/40 dark:bg-blueprint-soft dark:text-blueprint-accent">
+                    {getFocusIcon(item.id)}
+                  </span>
 
                   <h3 className="font-hand text-3xl font-bold leading-tight">{item.title}</h3>
                   <p className="text-sm leading-relaxed text-paper-muted dark:text-blueprint-muted">

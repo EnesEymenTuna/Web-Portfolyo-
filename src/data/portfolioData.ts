@@ -7,7 +7,7 @@ export type Theme = 'paper' | 'blueprint';
  */
 export const profileConfig = {
   fullName: 'Enes Eymen Tuna',
-  photoUrl: '',
+  photoUrl: '/enes-photo.jpg',
   email: 'tunaeneseymen@gmail.com',
   githubUrl: 'https://github.com/EnesEymenTuna',
   linkedinUrl: 'https://www.linkedin.com/in/enes-eymen-tuna/',
@@ -15,7 +15,6 @@ export const profileConfig = {
 
 export interface FocusItem {
   id: string;
-  badge: string;
   title: string;
   summary: string;
   highlights: string[];
@@ -34,14 +33,12 @@ export interface PortfolioCopy {
   stamp: string;
   pageTag: string;
   hero: {
-    prefix: string;
-    highlight: string;
-    suffix: string;
-    subtitle: string;
+    greetingPrefix: string;
+    highlightedName: string;
+    greetingSuffix: string;
     desc: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    marginNote: string;
   };
   photo: {
     caption: string;
@@ -83,19 +80,17 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
       upcoming: 'Yakında',
       contact: 'İletişim',
     },
-    modePaper: 'Defter',
-    modeBlueprint: 'Şema',
+    modePaper: 'Açık / Defter',
+    modeBlueprint: 'Koyu / Şema',
     stamp: 'GÜNCEL · 2026',
-    pageTag: 'AI, Yazılım & Robotik · Kişisel Mühendislik Defteri',
+    pageTag: 'ODTÜ Kıbrıs · Bilgisayar Mühendisliği (Hazırlık)',
     hero: {
-      prefix: 'Fikirleri önce ',
-      highlight: 'kâğıda',
-      suffix: ' karalıyor, sonra çalışan yazılıma dönüştürüyorum.',
-      subtitle: 'Merhaba, ben Enes Eymen Tuna.',
-      desc: 'Yapay zekâ ve vibe coding ile fikirleri hızlıca çalışan prototiplere çevirmeyi seviyorum. Şu an aktif olarak Python öğreniyor, bir yandan da yazılım ve robotiğin Ar-Ge kesişimlerini keşfediyorum.',
+      greetingPrefix: 'Merhaba, ben ',
+      highlightedName: 'Enes Eymen Tuna',
+      greetingSuffix: '.',
+      desc: "ODTÜ Kuzey Kıbrıs Kampüsü'nde Bilgisayar Mühendisliği hazırlık öğrencisiyim. Yapay zekâ ve vibe coding ile fikirleri hızlıca çalışan prototiplere dönüştürmeyi seviyorum; bir yandan aktif olarak Python öğreniyor, yazılım ve robotiğin Ar-Ge kesişimlerini keşfediyorum.",
       ctaPrimary: 'Odak Alanlarım',
       ctaSecondary: 'İletişime Geç',
-      marginNote: 'defter yeni dolmaya başlıyor!',
     },
     photo: {
       caption: 'ben, Enes Eymen',
@@ -103,7 +98,7 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
     },
     postit: {
       quote: '“Çalışıyorsa dokunma.”',
-      footnote: '— acı tecrübeyle sabit :)',
+      footnote: '— tecrübeyle sabit :)',
     },
     focusSection: {
       headingPrefix: 'Nelerle ',
@@ -113,7 +108,6 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
       items: [
         {
           id: 'ai-vibe',
-          badge: 'En Güçlü Alanım',
           title: 'AI & Vibe Coding',
           summary:
             'Yapay zekâ araçlarını ve modern kodlama asistanlarını doğru yönlendirerek sıfırdan fikirleri çalışan arayüzlere ve araçlara dönüştürüyorum.',
@@ -122,7 +116,6 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
         },
         {
           id: 'software',
-          badge: 'Aktif Öğrenme',
           title: 'Yazılım & Python',
           summary:
             'Aktif olarak Python öğreniyor; kodun arka planda nasıl çalıştığını anlamaya, temiz mantık kurmaya ve sade web arayüzleri oluşturmaya odaklanıyorum.',
@@ -130,7 +123,6 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
         },
         {
           id: 'robotics',
-          badge: 'Merak & Kesişim',
           title: 'Robotik & Ar-Ge',
           summary:
             'Yazılım ile donanımın kesiştiği üretim ve Ar-Ge alanları beni çok çekiyor. Sensörler, temel devre mantığı ve yapay zekânın fiziksel dünyadaki karşılığını merak ediyorum.',
@@ -140,7 +132,8 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
     },
     openCanvasSection: {
       title: 'Zamanla burayı doldurmayı hedefliyorum.',
-      subtitle: 'Yeni projeler, denemeler ve mühendislik notları ortaya çıktıkça bu alan yavaş yavaş dolacak.',
+      subtitle:
+        'Yeni projeler, denemeler ve mühendislik notları ortaya çıktıkça bu alan yavaş yavaş dolacak.',
     },
     contactSection: {
       heading: 'Tanışalım & Birlikte Üretelim',
@@ -161,19 +154,17 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
       upcoming: 'Coming Soon',
       contact: 'Contact',
     },
-    modePaper: 'Notebook',
-    modeBlueprint: 'Blueprint',
+    modePaper: 'Light / Notebook',
+    modeBlueprint: 'Dark / Blueprint',
     stamp: 'ACTIVE · 2026',
-    pageTag: 'AI, Software & Robotics · Personal Engineering Notebook',
+    pageTag: 'METU NCC · Computer Engineering (Prep Year)',
     hero: {
-      prefix: 'I scribble ideas on ',
-      highlight: 'paper',
-      suffix: ' first, then turn them into working software.',
-      subtitle: "Hi, I'm Enes Eymen Tuna.",
-      desc: 'I enjoy turning raw ideas into working prototypes fast through AI and vibe coding. Currently learning Python actively while exploring the R&D intersection of software and robotics.',
+      greetingPrefix: "Hi, I'm ",
+      highlightedName: 'Enes Eymen Tuna',
+      greetingSuffix: '.',
+      desc: "I'm a Computer Engineering prep-year student at METU Northern Cyprus Campus. I enjoy turning ideas into working prototypes fast with AI and vibe coding, while actively learning Python and exploring the R&D intersection of software and robotics.",
       ctaPrimary: 'My Focus Areas',
       ctaSecondary: 'Get in Touch',
-      marginNote: 'notebook just starting to fill up!',
     },
     photo: {
       caption: 'me, Enes Eymen',
@@ -181,7 +172,7 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
     },
     postit: {
       quote: '“If it works, don’t touch it.”',
-      footnote: '— learned the hard way :)',
+      footnote: '— proven by experience :)',
     },
     focusSection: {
       headingPrefix: 'What I ',
@@ -191,7 +182,6 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
       items: [
         {
           id: 'ai-vibe',
-          badge: 'Strongest Area',
           title: 'AI & Vibe Coding',
           summary:
             'Guiding AI tools and coding assistants effectively to turn rough ideas into working interfaces and prototypes in record time.',
@@ -200,7 +190,6 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
         },
         {
           id: 'software',
-          badge: 'Active Learning',
           title: 'Software & Python',
           summary:
             'Actively learning Python while digging into how code works under the hood — building clean problem-solving habits and calm web interfaces.',
@@ -208,7 +197,6 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
         },
         {
           id: 'robotics',
-          badge: 'Curiosity & R&D',
           title: 'Robotics & Hardware',
           summary:
             'Drawn to R&D fields where software meets physical hardware. Curious about sensors, basic electronics, and AI in the physical world.',
@@ -218,7 +206,8 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
     },
     openCanvasSection: {
       title: 'I aim to fill this space over time.',
-      subtitle: 'As new projects, experiments, and engineering notes take shape, this open area will gradually fill up.',
+      subtitle:
+        'As new projects, experiments, and engineering notes take shape, this open area will gradually fill up.',
     },
     contactSection: {
       heading: 'Say Hello & Connect',

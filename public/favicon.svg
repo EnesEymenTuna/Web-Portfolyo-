@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Warm ivory notebook paper background -->
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#F7F4EB" stroke="#1E232A" stroke-width="3" />
+
+  <!-- Subtle engineering graph paper grid lines -->
+  <path
+    d="M18 4V60M32 4V60M46 4V60M4 18H60M4 32H60M4 46H60"
+    stroke="#183B6B"
+    stroke-opacity="0.14"
+    stroke-width="1.2"
+  />
+
+  <!-- Classic subtle red notebook margin line -->
+  <path d="M12 4V60" stroke="#9A341E" stroke-opacity="0.32" stroke-width="1.4" />
+
+  <!-- Bold hand-drawn navy "E" -->
+  <path
+    d="M42 18C34 17.5 26 18.5 22 19.5C21.5 28 21.8 36 22.5 45.5C28 46 36 45.8 43 44.5M22 32C28.5 31.5 34.5 31.2 39.5 31.5"
+    stroke="#183B6B"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Small rust ink accent dot -->
+  <circle cx="48.5" cy="45" r="3" fill="#9A341E" />
+</svg>
