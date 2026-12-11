@@ -13,15 +13,12 @@
   <!-- Classic subtle red notebook margin line -->
   <path d="M12 4V60" stroke="#9A341E" stroke-opacity="0.32" stroke-width="1.4" />
 
-  <!-- Bold hand-drawn navy "E" -->
+  <!-- Bold centered hand-drawn navy "E" -->
   <path
-    d="M42 18C34 17.5 26 18.5 22 19.5C21.5 28 21.8 36 22.5 45.5C28 46 36 45.8 43 44.5M22 32C28.5 31.5 34.5 31.2 39.5 31.5"
+    d="M44 18C36 17.5 28 18.5 24 19.5C23.5 28 23.8 36 24.5 45.5C30 46 38 45.8 45 44.5M24 32C30.5 31.5 36.5 31.2 41.5 31.5"
     stroke="#183B6B"
     stroke-width="5.2"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-
-  <!-- Small rust ink accent dot -->
-  <circle cx="48.5" cy="45" r="3" fill="#9A341E" />
 </svg>
