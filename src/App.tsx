@@ -30,7 +30,7 @@ import { StickFigureDoodle } from './components/StickFigureDoodle';
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'paper';
   try {
-    const saved = window.localStorage.getItem('enes-theme');
+    const saved = window.sessionStorage.getItem('enes-theme');
     if (saved === 'paper' || saved === 'blueprint') return saved;
   } catch {
     // Ignore storage errors
@@ -44,7 +44,7 @@ export default function App() {
   const [hasManualTheme, setHasManualTheme] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     try {
-      const saved = window.localStorage.getItem('enes-theme');
+      const saved = window.sessionStorage.getItem('enes-theme');
       return saved === 'paper' || saved === 'blueprint';
     } catch {
       return false;
@@ -74,12 +74,20 @@ export default function App() {
 
   const handleToggleTheme = () => {
     const next: Theme = theme === 'paper' ? 'blueprint' : 'paper';
+    const systemTheme: Theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'blueprint'
+      : 'paper';
     setTheme(next);
-    setHasManualTheme(true);
     try {
-      window.localStorage.setItem('enes-theme', next);
+      if (next === systemTheme) {
+        window.sessionStorage.removeItem('enes-theme');
+        setHasManualTheme(false);
+      } else {
+        window.sessionStorage.setItem('enes-theme', next);
+        setHasManualTheme(true);
+      }
     } catch {
-      // Ignore storage errors
+      setHasManualTheme(next !== systemTheme);
     }
   };
 

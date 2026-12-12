@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Enes Eymen Tuna — Mühendislik Defteri</title>
     <meta
       name="description"
@@ -32,7 +33,8 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('enes-theme');
+          localStorage.removeItem('enes-theme');
+          var saved = sessionStorage.getItem('enes-theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (saved === 'blueprint' || (!saved && prefersDark)) {
             document.documentElement.classList.add('dark');
