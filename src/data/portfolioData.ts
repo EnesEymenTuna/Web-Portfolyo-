@@ -88,7 +88,7 @@ export const portfolioCopy: Record<Lang, PortfolioCopy> = {
       greetingPrefix: 'Merhaba, ben ',
       highlightedName: 'Enes Eymen Tuna',
       greetingSuffix: '.',
-      desc: "ODTÜ KKK'da Bilgisayar Mühendisliği hazırlık okuyorum. Yapay zekâ araçlarını denemeyi, vibe coding ile aklımdaki fikirleri prototiplemeyi seviyorum; bir yandan Python öğreniyor, bir taraftan da robotik tarafını keşfediyorum.",
+      desc: "ODTÜ KKK'da Bilgisayar Mühendisliği hazırlık okuyorum. Yapay zekâ araçlarını denemeyi, vibe coding ile aklımdaki fikirleri prototiplemeyi seviyorum; bir yandan Python öğreniyor, bir taraftan da robotik sektörünü keşfediyorum.",
       ctaPrimary: 'Odak Alanlarım',
       ctaSecondary: 'İletişime Geç',
     },
